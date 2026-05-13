@@ -48,8 +48,7 @@ Dane wejściowe: siatka H3, dane demograficzne (REJSTAT/REJURB), POI z OpenStree
 - **Cel:** Weryfikacja i korekta wyników analitycznych na podstawie rzeczywistej symulacji agentowej
 
 **Agenci:**
-- **COURIER** (40%, VoT ~0.80 PLN/min) — silnie preferują BSS
-- **PRIVATE** (60%, VoT ~0.45 PLN/min) — elastyczni
+- **PRIVATE** (VoT ustawiane w panelu, np. 0.45 PLN/min) — podejmują decyzje na podstawie czasu i kosztów
 
 **Stacje BSS:** aktywnie sprzedają energię do sieci (B2G) w godzinach szczytu.
 
@@ -172,7 +171,6 @@ Inne skrypty:
 |---|---|---|
 | `DISCOUNT_RATE` | 6% | Stopa dyskontowa NPV |
 | `NPV_HORIZON_YEARS` | 5 | Horyzont inwestycji |
-| `COURIER_FRACTION` | 40% | Udział kurierów w ruchu |
 | `B2G_DISCHARGE_THRESHOLD_SOC` | 50% | Min. SoC do sprzedaży B2G |
 | `B2G_MAX_DISCHARGE_FRACTION` | 20% | Max % energii sprzedawanej w cyklu |
 | `BSS_CYCLE_DEGRADATION_COST_PER_KWH` | 0.15 PLN | Koszt degradacji cyklowania |

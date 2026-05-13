@@ -136,7 +136,7 @@ def build_attractor_map(hex_df: pd.DataFrame, boundary_gdf: Optional[gpd.GeoData
         hex_df["poi_industrial"] = hex_df["poi_industrial"].fillna(0)
         hex_df["poi_mall"] = hex_df["poi_mall"].fillna(0)
 
-        # Wagi: biura = 1.0, przemysł = 1.5 (kurierzy!), galerie = 0.8
+        # Wagi: biura = 1.0, przemysł = 1.5, galerie = 0.8
         hex_df["attractor_score"] = (
             hex_df["poi_office"] * 1.0 +
             hex_df["poi_industrial"] * 1.5 +

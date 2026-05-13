@@ -64,13 +64,13 @@ pytest                  # z katalogu głównego, z aktywnym .venv
 
 ### `backend/abm/model.py`
 - Generowanie agentów z `origin_h3` (populacja) i `destination_h3` (attractor_score / POI).
-- Dwa typy agentów: `COURIER` (40%, VoT ~0.80 PLN/min) i `PRIVATE` (60%, VoT ~0.45 PLN/min).
+- Agenci posiadają VoT parametryzowane w konfiguracji, podejmują decyzje optymalizując czas i koszty.
 - Agenci po obsłudze na stacji kontynuują podróż do `destination_h3`.
 - BSS aktywnie sprzedają energię do sieci (B2G) w godzinach szczytu.
 
 ### `backend/abm/agents.py`
 - `DriverAgent` z maszyną stanów: IDLE → DRIVING_TO_STATION → WAITING → IN_SERVICE → DRIVING_TO_DESTINATION → FINISHED.
-- Kurierzy silnie preferują BSS (niższy generalized_cost dla szybkich wymian).
+- Agenci wybierają stację uwzględniając najniższy `generalized_cost` (czas podróży, oczekiwania i obsługi).
 - Śledzenie kosztu degradacji baterii (EVSE = 2.0 PLN, BSS = 0.5 PLN).
 
 ### `backend/abm/stations.py`
@@ -114,7 +114,6 @@ pytest                  # z katalogu głównego, z aktywnym .venv
 |---|---|---|
 | `DISCOUNT_RATE` | 0.06 | Stopa dyskontowa NPV |
 | `NPV_HORIZON_YEARS` | 5 | Horyzont inwestycji |
-| `COURIER_FRACTION` | 0.40 | Udział kurierów w ruchu |
 | `B2G_DISCHARGE_THRESHOLD_SOC` | 0.50 | Min. SoC do sprzedaży B2G |
 | `B2G_MAX_DISCHARGE_FRACTION` | 0.20 | Max % energii sprzedawanej w cyklu |
 | `BSS_CYCLE_DEGRADATION_COST_PER_KWH` | 0.15 PLN | Koszt degradacji przy cyklowaniu arbitrażowym |
@@ -152,6 +151,6 @@ python -m backend.run_benchmark
 2. **Dwuwarstwowość** → ABM tylko dla top-k po ewolucji.
 3. **Warm-starting** → Greedy initialization w top heksagonach.
 4. **Cele podróży** → Agenci mają origin i destination (POI z OSM).
-5. **Typy agentów** → Kurierzy vs osoby prywatne (różne VoT, preferencje).
+5. **Typy agentów** → Ujednolicono do jednego typu kierowcy prywatnego z konfigurowalnym parametrem VoT.
 6. **B2G / V2G** → BSS sprzedaje energię w szczycie; NPV uwzględnia przychody i degradację.
 7. **Kary za odrzucenie** → Z modelu M/M/s/N (utracone zyski + koszt dojazdu do kolejnej stacji).
