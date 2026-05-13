@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    background: #0A0E17;
+    color: #F1F5F9;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+  #root {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #64748B;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+  }
+}
+
+@layer components {
+  .evse-card {
+    @apply bg-evse-card border border-evse-border rounded-lg;
+  }
+  .evse-btn-primary {
+    @apply flex items-center justify-center gap-2 px-4 py-2 rounded-md font-semibold text-sm
+           bg-gradient-to-br from-evse-primary to-evse-accent text-evse-bg
+           hover:brightness-110 hover:-translate-y-0.5 transition-all duration-150;
+  }
+  .evse-btn-secondary {
+    @apply flex items-center justify-center gap-2 px-4 py-2 rounded-md font-semibold text-sm
+           border border-evse-border text-evse-text-secondary bg-transparent
+           hover:bg-evse-hover hover:text-evse-text transition-all duration-150;
+  }
+  .param-slider {
+    @apply w-full h-1 rounded-full bg-evse-hover appearance-none cursor-pointer;
+  }
+  .param-slider::-webkit-slider-thumb {
+    @apply appearance-none w-3.5 h-3.5 rounded-full bg-evse-primary cursor-pointer
+           shadow-[0_0_8px_rgba(0,229,160,0.4)] hover:shadow-[0_0_16px_rgba(0,229,160,0.6)] transition-shadow;
+  }
+  .param-slider::-moz-range-thumb {
+    @apply w-3.5 h-3.5 rounded-full bg-evse-primary border-none cursor-pointer;
+  }
+}

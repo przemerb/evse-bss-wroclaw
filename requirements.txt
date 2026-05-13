@@ -1,0 +1,36 @@
+# Core dependencies for EVSE & BSS Hybrid Infrastructure Optimizer
+# Python 3.12+ recommended (tested on 3.14)
+
+# Data & Geo
+numpy>=2.0
+pandas>=2.0
+geopandas>=1.0
+shapely>=2.0
+h3>=4.0
+pyogrio>=0.9
+pyproj>=3.7
+
+# Graph & Networks
+networkx>=3.0
+osmnx>=2.0
+scipy>=1.12
+
+# Optimization & ABM
+pymoo>=0.6
+Mesa>=3.0
+cma>=4.0
+
+# API & Web
+fastapi>=0.100
+uvicorn>=0.30
+httpx>=0.27
+
+# HTTP & Utils
+requests>=2.30
+
+# Visualization (optional but recommended)
+matplotlib>=3.8
+
+# Logging & Progress
+alive-progress>=3.0
+tqdm>=4.66
